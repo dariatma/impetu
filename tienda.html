@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Tienda Ímpetu</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <!-- Favicon -->
+  <link rel="icon" href="img/SVG/Iso_FondoBlancoGris.svg" type="svg">
+</head>
+
+<body>
+
+    <header class="barra-superior">
+  <div class="barra-contenedor">
+
+    <!-- Logo -->
+    <div class="barra-logo">
+      <img src="img/SVG/Logotipo_FondoBlancoGris.svg" alt="Ímpetu Logo">
+    </div>
+
+
+
+    <!-- Retorno, Buscador + iconos -->
+    <div class="barra-derecha">
+        <div class="barra-retorno">
+    <a href="index.html"> <i class="fa-solid fa-rotate-left"></i> <h3>INICIO</h3></a>
+    </div>
+      <div class="barra-buscar">
+        <input type="text" placeholder="Buscar..." />
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+
+      <div class="barra-iconos">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <i class="fa-solid fa-user"></i>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<section class="separadornaranja">
+        <div class="contenedor">
+        </div>
+    </section>
+
+<section class="tienda">
+  <!-- Menú lateral -->
+  <div class="menu-categorias">
+    <h2>Categorías</h2>
+        <button onclick="mostrarProductos('esenciales')">ESENCIALES</button>
+        <button onclick="mostrarProductos('grupales')">GRUPALES</button>
+        <button onclick="mostrarProductos('estrategicos')">ESTRATÉGICOS</button>
+        <button onclick="mostrarProductos('tematicos')">TEMÁTICOS</button>
+
+    <h2>Publicaciones</h2>
+    <button onclick="mostrarProductos('publicaciones')">REVISTA TURNO</button>
+  </div>
+
+  <!-- Contenido principal -->
+ <div id="tienda-productos" class="tienda-productos">
+    <p>Seleccioná una categoría para ver los productos o utilizá el buscador.</p>
+  </div>
+</section>
+
+
+<div id="carrito-contenedor" class="carrito oculto">
+  <h3>Carrito</h3>
+  <ul id="lista-carrito"></ul>
+  <p id="total">Total: $0</p>
+  <button id="vaciar-carrito">Vaciar carrito</button>
+</div>
+
+ <script src="tienda.js"></script>
+
+</body>
+
+</html>

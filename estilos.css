@@ -1,0 +1,753 @@
+/*Fuente tipográfica__________________*/
+
+@font-face {
+  font-family: 'AvenirNextCyr-Thin';
+  src: url('font/AvenirNextCyr-Thin.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'AvenirNextCyr-Regular';
+  src: url('font/AvenirNextCyr-Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'AvenirNextCyr-Demi';
+  src: url('font/AvenirNextCyr-Demi.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'AvenirNextCyr-Bold';
+  src: url('font/AvenirNextCyr-Bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'AvenirNextCyr-Heavy';
+  src: url('font/AvenirNextCyr-Heavy.ttf') format('truetype');
+}
+
+
+/*Estilos generales 1*/
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: 'AvenirNextCyr-Regular', sans-serif;
+}
+
+/* Estilos generales 2 */
+
+.contenedor,
+.wave-contenedor{
+    width: 90%;
+    max-width: 1000px;
+    overflow: hidden;
+    margin: auto;
+    padding: 0 0 80px 0;
+}
+
+.contenedor{
+    padding: 80px 0;
+}
+
+.titulo{
+    font-size: 50px;
+    font-family: 'AvenirNextCyr-Demi';
+    text-align: center;
+}
+
+/*Hero______________________________________________________________________________________________*/
+
+/* Fondo animado con degradado + patrón */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 70vh; /* ocupa toda la altura visible */
+  background-image:
+    radial-gradient(
+      ellipse at center 50%,
+      rgba(242,242,242,1) 0%,
+      rgba(242,242,242,0) 150%
+    ),
+    url("img/SVG/Patrón2_Naranja.svg");
+  background-repeat: repeat;
+  background-size: cover;
+  background-position: center;
+  animation: moverFondo 10s linear infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Animación */
+@keyframes moverFondo {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0; 
+  }
+}
+
+/* Contenedor del logo en landing */
+.hero-content {
+  position: relative;
+  z-index: 2; /* se asegura de estar por encima del fondo */
+  text-align: center;
+}
+
+/* Logo */
+.logo-inicio {
+  width: 600px; /* tamaño deseado en desktop */
+  max-width: 90%; /* en pantallas estrechas no desborde */
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Separador naranja */
+
+.separadornaranja{
+    background: #f88d2a;
+    height: 20px;
+}
+
+/* Separador negro */
+
+.separadornegro{
+    background: #3c3c3b;
+    height: 20px;
+}
+
+/* Servicios__________________________________________________________________________________________________ */
+.servicios {
+  width: 100%;
+  background-color: #f2f2f2;
+  padding: 80px 0;
+}
+
+.contenedor-servicios {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 100px;
+  flex-wrap: wrap;
+}
+
+.boton-servicio {
+  font-family: 'AvenirNextCyr-Demi', sans-serif;
+  font-size: 18px;
+  text-decoration: none;
+  color: #fff;
+  background-color: #3c3c3b;
+  border: 2px solid #3c3c3b;
+  padding: 14px 36px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+/* efecto hover */
+.boton-servicio:hover {
+  background-color: #f88d2a; /* naranja Ímpetu */
+  border-color: #f88d2a;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Sobre nosotros________________________________________________________________________________________________ */
+
+.nosotros {
+  background-color: #f2f2f2;
+  width: 100%;
+}
+
+.nosotros .contenedor{
+  color: #3c3c3b;
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+  gap: 3rem; /* separa el título del texto */
+}
+
+.nosotros .titulo {
+  font-family: 'AvenirNextCyr-Bold';
+  font-size: 40px;
+  color: #3c3c3b;
+  flex: 1; /* ocupa un espacio proporcional */
+  text-align: center;
+}
+
+.nosotros .parrafo {
+  font-family: 'AvenirNextCyr-Regular';
+  font-size: 20px;
+  line-height: 1.5;
+  color: #3c3c3b;
+  flex: 4; /* el texto ocupa más espacio que el título */
+  max-width: 700px;
+  text-align: left;
+  padding-left: 50px;
+}
+
+/* Adapt responsive */
+
+
+@media (max-width: 768px) {
+  /* Ajuste para la sección 'Sobre nosotros' — la fila pasa a columna */
+  .nosotros .contenedor {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+    padding: 20px;
+  }
+
+  .nosotros .titulo {
+    text-align: left;
+    flex: none;
+  }
+
+  .nosotros .parrafo {
+    padding-left: 0; /* quitar padding lateral para pantallas pequeñas */
+    max-width: 100%;
+  }
+
+  /* Logo más pequeño en pantallas pequeñas */
+  .logo-inicio {
+    max-width: 360px;
+  }
+}
+
+/* Sección de valores_____________________________________________________________________________________________________________ */
+.valores {
+  width: 100%;
+  background-color: #f2f2f2; /* puedes cambiar el fondo según el estilo general */
+  padding: 60px 40px;
+  box-sizing: border-box;
+}
+
+.contenedor-valores {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* cuatro columnas iguales */
+  gap: 70px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 10px;
+  padding-bottom: 20px;
+}
+
+.valor h3 {
+  font-family: 'AvenirNextCyr-Bold', sans-serif;
+  font-size: 25px;
+  color: #f88d2a;
+  margin-bottom: 15px;
+}
+
+.valor p {
+  font-family: 'AvenirNextCyr-Regular', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #3c3c3b;
+  
+}
+
+/* Responsivo */
+@media (max-width: 1300px) {
+  .contenedor-valores {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 70px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contenedor-valores {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Formulario__________________________________________________________________________________________ */
+
+.contacto{
+    background: #f88d2a;
+    color: #fff;
+}
+
+.contacto .titulo{
+    background: #f88d2a;
+    color: #fff;
+    margin-bottom: 50px;
+}
+
+
+.form{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.input{
+    background: transparent;
+    border: 0;
+    color: #fff;
+    outline: none;
+    border: 1px  solid #fff;
+    padding: 20px 10px;
+}
+
+.input::placeholder{
+    color: #fff;
+    font-family: 'AvenirNextCyr-Regular', 'sans-serif';
+}
+
+input[type="text"], 
+input[type="email"]{
+    display: inline-block;
+    width: 49%;
+    margin-bottom: 30px;
+    font-family: 'AvenirNextCyr-Regular', 'sans-serif';
+    font-size: 15px;
+}
+
+.form textarea{
+    width: 100%;
+    margin-bottom: 15px;
+    font-family: 'AvenirNextCyr-Regular', 'sans-serif';
+     font-size: 15px;
+}
+
+input[type="submit"]{
+    width: 120px;
+    text-align: center;
+    padding: 14px 0;
+    font-family: 'AvenirNextCyr-Regular', 'sans-serif';
+    border-radius: 30px;
+     font-size: 15px;
+}
+
+input[type="submit"]:hover{
+    cursor: pointer;
+    color: #f88d2a;
+    background: #fff;
+    font-family: 'AvenirNextCyr-Demi', 'sans-serif';
+}
+
+/* Footer______________________________________________________________________________________*/
+
+.footer {
+  background-color: #f2f2f2;
+  padding: 60px 20px;
+  width: 100%;
+}
+
+.footer-contenedor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 40px;
+  flex-wrap: wrap; /* para que se acomode en pantallas chicas */
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-col h3 {
+  font-family: 'AvenirNextCyr-Demi', sans-serif;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #3c3c3b;
+}
+
+.iconos-redes {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  padding: 0;
+  margin: 0;
+}
+
+.iconos-redes a {
+  color: #3c3c3b;
+  font-size: 40px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.iconos-redes a:hover {
+  color: #f88d2a; /* color acento de tu marca */
+  transform: scale(1.15);
+}
+
+.footer-col p {
+  font-family: 'AvenirNextCyr-Regular', sans-serif;
+  font-size: 18px;
+  color: #3c3c3b;
+  margin: 5px 0;
+  line-height: 1.5;
+}
+
+/* Imagen del mapa */
+.footer-mapa img {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 20px;
+  object-fit: cover;
+  display: flex;
+  justify-content: center;
+transition: box-shadow 0.3s ease, transform 0.3s ease; /* Transición para un efecto suave */
+}
+.footer-mapa img:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Sombra con desplazamiento y desenfoque */
+  transform: translateY(-5px); /* Mueve la imagen 5px hacia arriba */
+}
+
+/* Adapt responsive */
+
+@media (max-width: 768px) {
+  .footer-contenedor {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+  .iconos-redes {
+    justify-content: center;
+  }
+}
+
+/* Tienda_________________________________________________________________________________________________ */
+
+/* Barra superior general */
+.barra-superior {
+  width: 100%;
+  background-color: #f2f2f2;
+  padding: 15px 40px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenedor interno con flex */
+.barra-contenedor {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Logo */
+.barra-logo img {
+  width: 160px;
+  height: auto;
+}
+
+/* Sección derecha */
+.barra-derecha {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.barra-retorno a {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* espacio entre ícono y texto */
+  text-decoration: none;
+  color: #3c3c3b;
+}
+
+.barra-retorno a:hover {
+  color: #f88d2a; /* o el color naranja de tu marca */
+}
+
+/* Buscador */
+.barra-buscar {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #3c3c3b;
+  border-radius: 20px;
+  padding: 0px 10px;
+  background-color: #fff;
+  height: 35px;
+}
+
+.barra-buscar input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'AvenirNextCyr-Regular', sans-serif;
+  font-size: 15px;
+  color: #3c3c3b;
+  width: 200px;
+  height: 100%;
+  padding: 5px 8px 6px;
+  box-sizing: border-box;
+  margin-top: 30px;
+}
+
+.barra-buscar i {
+  color: #3c3c3b;
+  margin-left: 6px;
+  font-size: 16px;
+}
+
+/* Íconos carrito y usuario */
+.barra-iconos i {
+  font-size: 20px;
+  color: #3c3c3b;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  margin-left: 15px;
+  
+}
+
+.barra-iconos i:hover {
+  color: #f88d2a; 
+  
+}
+
+/* Contenedor general */
+.tienda {
+  display: flex;
+  align-items: stretch; /* asegura que las columnas tomen la misma altura */
+  min-height: calc(100vh - 110px); /* ocupa la altura visible menos espacio para header/separadores */
+  margin-top: 0px;
+}
+
+/* Menú lateral */
+.menu-categorias {
+  width: 280px;
+  background-color: #f2f2f2;
+  padding: 50px;
+  text-align: center;
+  box-sizing: border-box;
+  font-family: 'AvenirNextCyr-Demi', sans-serif;
+  align-self: stretch; /* que la columna se estire junto al contenedor */
+  min-height: 100%;
+  overflow-y: auto; /* si el contenido excede la altura, permitir scroll interno */
+}
+/* Títulos (Categorías, Publicaciones) */
+.menu-categorias h2 {
+  background-color: #3c3c3b; 
+  color: #fff; 
+  font-size: 17px;
+  text-align: center;
+  padding: 12px 12px; /* agrega espacio interno */
+  margin: 0; 
+  width: 180px;
+  border-radius: 2px;
+  border-bottom: 1px solid #3c3c3b;
+}
+
+.menu-categorias button {
+  display: block;
+  margin: 25px auto;
+  background: none;
+  border: none;
+  color: #3c3c3b;
+  font-family: 'AvenirNextCyr-Regular', sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.menu-categorias button:hover {
+    color: #f88d2a;
+    
+  font-family: 'AvenirNextCyr-Demi', sans-serif;
+}
+
+
+/* Área de productos */
+.tienda-productos {
+  flex: 1;
+  padding: 40px;
+  text-align: center;
+  font-size: 18px;
+  color: #3c3c3b;
+  display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
+    align-content: flex-start;
+}
+
+.tienda-productos p{
+  flex: 1;
+  padding: 20px;
+  text-align: center;
+  font-size: 20px;
+  color: #3c3c3b;
+  font-weight: bold;
+}
+
+.producto {
+    background-color: white;
+    width: 170px;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.producto:hover {
+    transform: scale(1.03);
+}
+
+.producto img {
+    width:80%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.producto h4 {
+    margin: 10px 0 5px;
+    font-size: 16px;
+    color: #333;
+}
+
+.precio {
+    margin: 15px;
+    font-weight: bold;
+    color: #f88d2a;
+}
+
+.btn-carrito {
+    background-color: transparent;
+    border: 1.5px solid #3c3c3b;
+    color: #3c3c3b;
+    padding: 6px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-family: inherit;
+    margin: 20px auto;
+}
+
+.btn-carrito:hover {
+    background-color: #f88d2a;
+    color: white;
+    border-color: #f88d2a;
+}
+
+/*Carrito*/
+.carrito {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 300px;
+  background: #fff;
+  border: 2px solid #3c3c3b;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+
+.carrito.oculto {
+  display: none;
+}
+
+.carrito h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #3c3c3b;
+}
+
+.carrito ul {
+  list-style: none;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.carrito li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+#vaciar-carrito {
+  background-color: #f88d2a;
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 20px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-family: 'AvenirNextCyr-Demi', sans-serif;
+}
+
+#vaciar-carrito:hover {
+  background-color: #d77518;
+}
+
+/* Responsive Tienda */
+@media (max-width: 768px) {
+  .barra-contenedor {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .barra-derecha {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .barra-buscar input {
+    width: 150px;
+  }
+}
+
+/* Animación tintineo para el carrito */
+@keyframes tintineo {
+  0% { transform: rotate(0deg) translateY(0); }
+  15% { transform: rotate(-18deg) translateY(-2px); }
+  30% { transform: rotate(14deg) translateY(0); }
+  45% { transform: rotate(-10deg) translateY(-1px); }
+  60% { transform: rotate(6deg) translateY(0); }
+  75% { transform: rotate(-3deg) translateY(0); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+
+.fa-cart-shopping.tintinear {
+  animation: tintineo 0.75s cubic-bezier(.21,.98,.6,.99);
+  color: #f88d2a; /* acento naranja al tintinear */
+  transform-origin: center bottom;
+}
+
+/* Si prefieres que el contenedor del carrito haga el efecto en lugar del icono */
+#carrito-contenedor.tintinear {
+  animation: tintineo 0.75s cubic-bezier(.21,.98,.6,.99);
+}
+
+/* Animación de parpadeo naranja sutil para el párrafo inicial de la tienda */
+@keyframes parpadeoNaranja {
+  0% {
+    color: #3c3c3b;
+    border: 2px solid transparent;
+  }
+  50% {
+    color: #f88d2a;
+    border: 2px solid #f88d2a;
+  }
+  100% {
+    color: #3c3c3b;
+    border: 2px solid transparent;
+  }
+}
+
+.tienda-productos > p:first-child {
+  animation: parpadeoNaranja 2s ease-in-out;
+  border-radius: 0px;
+  padding: 20px;
+  display: inline-block;
+}
+
+

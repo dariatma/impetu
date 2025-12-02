@@ -42,6 +42,16 @@ function mostrarProductos(categoria) {
   const productos = productosPorCategoria[categoria];
   if (!productos) return;
   renderProductos(productos);
+  
+  // En móvil, scroll automático a los productos
+  if (window.innerWidth <= 768) {
+    const cont = document.querySelector('.tienda-productos');
+    if (cont) {
+      setTimeout(() => {
+        cont.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+  }
 }
 
 // Renderiza un array de productos en el contenedor de la tienda
@@ -164,6 +174,7 @@ if (buscadorInput) {
   });
 }
 
+
 // 🧹 Vaciar carrito
 document.getElementById('vaciar-carrito').addEventListener('click', () => {
   carrito = [];
@@ -183,4 +194,20 @@ document.addEventListener('DOMContentLoaded', () => {
     wrapper.appendChild(p);
     contenedor.appendChild(wrapper);
   }
+
+  // Control del botón flotante "ir arriba"
+  const btnArriba = document.getElementById('btn-arriba');
+  if (!btnArriba) return;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      btnArriba.classList.remove('oculto');
+    } else {
+      btnArriba.classList.add('oculto');
+    }
+  });
+
+  btnArriba.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 });
